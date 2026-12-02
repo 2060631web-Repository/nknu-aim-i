@@ -103,7 +103,7 @@ section{padding:72px 5%;}
 .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
 /* PH */
-.ph{background:var(--fog);border:1px solid var(--border);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--mid);letter-spacing:.06em;text-align:center;}
+.ph{background:var(--fog);border:1px solid var(--border);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--mid);letter-spacing:.06em;text-align:center;}.polaroid{display:block;background:var(--cream,#F5F0E2);padding:12px 12px 32px;box-shadow:0 14px 28px rgba(42,30,20,.22);border-radius:2px;transition:transform .25s ease,box-shadow .25s ease;}.polaroid:hover{transform:rotate(0deg) !important;box-shadow:0 18px 34px rgba(42,30,20,.3);}.polaroid.r1{transform:rotate(-2deg);}.polaroid.r2{transform:rotate(1.5deg);}.polaroid.r3{transform:rotate(-1.5deg);}.polaroid.r4{transform:rotate(2deg);}
 /* QUOTE */
 .quote-block{background:var(--cream);border-left:4px solid var(--clay);padding:20px 24px;margin:22px 0;border-radius:0 4px 4px 0;}
 .quote-block p{font-family:var(--serif);font-size:20px;color:var(--dark);line-height:2.0;font-weight:500;}
@@ -285,6 +285,13 @@ footer{background:linear-gradient(to right,#F5F0E2 0%,#F5F0E2 38%,#6B3A18 55%,rg
 @media(min-width:901px){
   .hamburger,.nav-scrim,.drawer-toggle,.drawer-sub{display:none!important;}
 }
+@media(min-width:901px) and (max-width:1279px){
+  /* at narrower desktop/laptop widths the logo (fixed natural ratio, scales up to 100px tall on
+     wide screens) leaves too little room for the nav links + CTA button and they wrap awkwardly;
+     shrink it in this mid-range only -- phones already get their own smaller size above, and
+     screens 1280px+ have enough room for the full-size logo. */
+  .brand img{height:46px!important;}
+}
 </style>
 <style id="aimi-image-protect">
 img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;}
@@ -409,12 +416,20 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
 
 <div class="wave" style="background:var(--clay);"><svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:70px;"><path d="M0,38 C200,12 440,60 680,36 C920,12 1160,54 1400,34 C1420,30 1435,36 1440,34 L1440,70 L0,70 Z" fill="var(--cream)"/></svg></div>
 <section><div class="mx"><div>
-  <div style="margin-bottom:44px;" id="channels">
+  <div class="two-col reveal" style="margin-bottom:56px;align-items:center;">
+  <div>
+    <p class="eyebrow">成為我們的一份子</p>
+    <h2 class="sh" style="margin-bottom:16px;">穿上這件衣服，<br>你就是 AIM-I 的一份子。</h2>
+    <p style="font-size:17px;color:var(--mid);line-height:1.95;">AIM-I 是 Ageing Industry Management for Indigenous Students 的縮寫，唸起來跟英文「AIM」一樣，意思是瞄準、立定目標。每一屆學生都有屬於自己的 AIM-I 班服，代表著共同走過的學習旅程；穿上它，也代表著：你已經為自己的未來，瞄準了方向。</p>
+  </div>
+  <div class="polaroid r1"><div class="ph" style="aspect-ratio:3/4;max-width:360px;margin:0 auto;"><img src="images/apply-shirt.jpg" alt="AIM-I 班服特寫" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+</div>
+<div style="margin-bottom:44px;" id="channels">
     <p class="eyebrow">入學管道</p>
     <h2 class="sh" style="margin-bottom:20px;">AIM-I 怎麼申請？</h2>
     <p style="font-size:17px;color:var(--mid);line-height:1.95;margin-bottom:28px;">AIM-I 採<strong style="color:var(--dark);">學校單獨招生</strong>方式，由國立高雄師範大學自行辦理，不透過大學考試入學分發管理委員會，也不走繁星、個人申請或考試分發等一般管道。</p>
     <div class="card card-r" style="margin-bottom:16px;border-width:2px;">
-      <h3 style="font-size:17px;margin-bottom:10px;color:var(--dark);">單獨招生 —— AIM-I 專屬管道</h3>
+      <h3 style="font-size:17px;margin-bottom:10px;color:var(--dark);">單獨招生｜AIM-I 專屬管道</h3>
       <p style="font-size:15px;color:var(--mid);line-height:1.85;">本專班由教育部於115年初核定成立，每年自辦招生考試。<strong style="color:var(--dark);">116學年度招生簡章已公布</strong>，報名自115年12月10日(四)09:00起，至116年01月07日(四)23:59止，敬請把握時間，<a href="#countdown-section" style="color:var(--clay);font-weight:700;">立即報名</a>。</p>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
@@ -491,7 +506,11 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
         </div>
       </div>
     </div>
-    <div style="background:var(--cream);border:1px solid #D4C4A8;border-radius:4px;padding:20px 24px;margin-bottom:28px;">
+    <div style="max-width:420px;margin:0 auto 28px;">
+      <div class="polaroid r4"><div class="ph" style="aspect-ratio:4/3;"><img src="images/apply-writing.jpg" alt="學生書寫自傳" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+      <p style="text-align:center;font-size:13px;color:var(--mid);margin-top:8px;">用心準備自傳，讓審查委員看見你的故事。</p>
+    </div>
+<div style="background:var(--cream);border:1px solid #D4C4A8;border-radius:4px;padding:20px 24px;margin-bottom:28px;">
       <p style="font-size:14px;color:var(--mid);line-height:1.9;"><strong style="color:var(--dark);">總成績計算：</strong>總成績＝書面審查成績×40%＋面試成績×60%。<br><strong style="color:var(--dark);">同分參酌順序：</strong>(一) 面試成績　(二) 書面審查成績。<br><strong style="color:var(--dark);">教育學程：</strong>本專班學生欲修習國民小學或中等學校師資類科教育學程者，可於在校期間依本校「學生修習教育學程辦法」，通過師資培育與就業輔導處考試，取得修讀教育學程資格（欲修習中等學校師資類科者在校期間須修習雙主修或輔系）。</p>
     </div>
         <h3 class="sh" style="font-size:22px;margin:40px 0 24px;">報名步驟</h3>
@@ -705,4 +724,6 @@ document.querySelectorAll('.mega-links a').forEach(a=>{a.addEventListener('click
   }
 })();
 </script>
+<style>img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;-webkit-touch-callout:none;}</style>
+<script>document.addEventListener('contextmenu',function(e){if(e.target&&e.target.tagName==='IMG'){e.preventDefault();}});document.querySelectorAll('img').forEach(function(img){img.setAttribute('draggable','false');img.addEventListener('dragstart',function(e){e.preventDefault();});});</script>
 </body></html>

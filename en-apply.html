@@ -94,7 +94,7 @@ section{padding:72px 5%;}
 .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
 /* PH */
-.ph{background:var(--fog);border:1px solid var(--border);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--mid);letter-spacing:.06em;text-align:center;}
+.ph{background:var(--fog);border:1px solid var(--border);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--mid);letter-spacing:.06em;text-align:center;}.polaroid{display:block;background:var(--cream,#F5F0E2);padding:12px 12px 32px;box-shadow:0 14px 28px rgba(42,30,20,.22);border-radius:2px;transition:transform .25s ease,box-shadow .25s ease;}.polaroid:hover{transform:rotate(0deg) !important;box-shadow:0 18px 34px rgba(42,30,20,.3);}.polaroid.r1{transform:rotate(-2deg);}.polaroid.r2{transform:rotate(1.5deg);}.polaroid.r3{transform:rotate(-1.5deg);}.polaroid.r4{transform:rotate(2deg);}
 /* QUOTE */
 .quote-block{background:var(--cream);border-left:4px solid var(--clay);padding:20px 24px;margin:22px 0;border-radius:0 4px 4px 0;}
 .quote-block p{font-family:var(--serif);font-size:20px;color:var(--dark);line-height:2.0;font-weight:500;}
@@ -277,6 +277,13 @@ footer{background:linear-gradient(to right,#F5F0E2 0%,#F5F0E2 38%,#6B3A18 55%,rg
 @media(min-width:901px){
   .hamburger,.nav-scrim,.drawer-toggle,.drawer-sub{display:none!important;}
 }
+@media(min-width:901px) and (max-width:1279px){
+  /* at narrower desktop/laptop widths the logo (fixed natural ratio, scales up to 100px tall on
+     wide screens) leaves too little room for the nav links + CTA button and they wrap awkwardly;
+     shrink it in this mid-range only -- phones already get their own smaller size above, and
+     screens 1280px+ have enough room for the full-size logo. */
+  .brand img{height:46px!important;}
+}
 </style>
 <style id="aimi-image-protect">
 img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;}
@@ -401,7 +408,15 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
 
 <div class="wave" style="background:var(--clay);"><svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:70px;"><path d="M0,38 C200,12 440,60 680,36 C920,12 1160,54 1400,34 C1420,30 1435,36 1440,34 L1440,70 L0,70 Z" fill="var(--cream)"/></svg></div>
 <section><div class="mx"><div>
-  <div style="margin-bottom:44px;" id="channels">
+  <div class="two-col reveal" style="margin-bottom:56px;align-items:center;">
+  <div>
+    <p class="eyebrow">Become One of Us</p>
+    <h2 class="sh" style="margin-bottom:16px;">Put on this shirt,<br>and you're part of AIM-I.</h2>
+    <p style="font-size:17px;color:var(--mid);line-height:1.95;">AIM-I stands for Ageing Industry Management for Indigenous Students, pronounced just like the English word "aim": to take aim, to set your sights on something. Every cohort has its own AIM-I shirt, a shared mark of the journey we've walked together. Putting it on means you've already taken aim at your own future.</p>
+  </div>
+  <div class="polaroid r1"><div class="ph" style="aspect-ratio:3/4;max-width:360px;margin:0 auto;"><img src="images/apply-shirt.jpg" alt="Close-up of the AIM-I programme shirt" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+</div>
+<div style="margin-bottom:44px;" id="channels">
     <p class="eyebrow">Admission Channel</p>
     <h2 class="sh" style="margin-bottom:20px;">How do I apply to AIM-I?</h2>
     <p style="font-size:17px;color:var(--mid);line-height:1.95;margin-bottom:28px;">AIM-I conducts its own <strong style="color:var(--dark);">independent recruitment</strong>, organised directly by National Kaohsiung Normal University. It does not go through the University Entrance Committee for Individualized Study (UCAS), and is completely separate from Constellation, Individual Application, or Exam-based streams.</p>
@@ -444,7 +459,7 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
       <div class="info-row"><span class="info-key">Online Registration & Payment</span><span class="info-val">From 9:00 AM, Thu 10 Dec 2026<br>to 11:59 PM, Thu 7 Jan 2027</span></div>
       <div class="info-row"><span class="info-key">Registration Fee</span><span class="info-val">NT$900<small>Free for low-income households; partial waiver for lower-middle-income households and senior applicants</small></span></div>
       <div class="info-row"><span class="info-key">Entering/Editing/Uploading Application Materials</span><span class="info-val">From 9:00 AM, Thu 10 Dec 2026<br>to 11:59 PM, Fri 8 Jan 2027</span></div>
-      <div class="info-row"><span class="info-key">Print Your Own Admission Ticket</span><span class="info-val">Available from 9:00 AM, Tue 2 Feb 2027<br>Download and print online<small>You must bring your ID and admission ticket to the interview; no ticket will be mailed. Please check online in time — the university is not responsible for any loss resulting from a failure to confirm in time.</small></span></div>
+      <div class="info-row"><span class="info-key">Print Your Own Admission Ticket</span><span class="info-val">Available from 9:00 AM, Tue 2 Feb 2027<br>Download and print online<small>You must bring your ID and admission ticket to the interview; no ticket will be mailed. Please check online in time. The university is not responsible for any loss resulting from a failure to confirm in time.</small></span></div>
       <div class="info-row"><span class="info-key">Interview Date</span><span class="info-val">13 Feb 2027 (Sat)<small>Meilun Junior High School, Hualien</small><br>14 Feb 2027 (Sun)<small>National Kaohsiung Normal University, Heping Campus</small></span></div>
       <div class="info-row"><span class="info-key">Results Announced</span><span class="info-val">By 5:00 PM, Fri 5 Mar 2027 (expected)</span></div>
       <div class="info-row"><span class="info-key">Score Review Deadline</span><span class="info-val">Fri 12 Mar 2027</span></div>
@@ -483,7 +498,11 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
         </div>
       </div>
     </div>
-    <div style="background:var(--cream);border:1px solid #D4C4A8;border-radius:4px;padding:20px 24px;margin-bottom:28px;">
+    <div style="max-width:420px;margin:0 auto 28px;">
+      <div class="polaroid r4"><div class="ph" style="aspect-ratio:4/3;"><img src="images/apply-writing.jpg" alt="A student writing her personal statement" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+      <p style="text-align:center;font-size:13px;color:var(--mid);margin-top:8px;">Take your time with your personal statement, let the reviewers see your story.</p>
+    </div>
+<div style="background:var(--cream);border:1px solid #D4C4A8;border-radius:4px;padding:20px 24px;margin-bottom:28px;">
       <p style="font-size:14px;color:var(--mid);line-height:1.9;"><strong style="color:var(--dark);">Score calculation:</strong> Total score = Portfolio Review score × 40% + Interview score × 60%.<br><strong style="color:var(--dark);">Tie-breaking order:</strong> (1) Interview score (2) Portfolio Review score.<br><strong style="color:var(--dark);">Teaching credential pathway:</strong> Students who wish to pursue a teaching credential for elementary or secondary education may, during their studies, follow NKNU's "Regulations on Taking Teacher Education Programmes," pass the assessment administered by the Office of Teacher Education and Career Services, and qualify to enrol in a teacher education programme (students pursuing a secondary-school teaching credential must complete a double major or minor during their studies).</p>
     </div>
         <h3 class="sh" style="font-size:22px;margin:40px 0 24px;">Registration Steps</h3>
@@ -517,7 +536,7 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;">
       <div class="card" style="background:var(--cream);border:1px solid #D4C4A8;">
         <h3 style="font-size:16px;margin-bottom:10px;color:var(--dark);">Interview Guidelines</h3>
-        <p style="font-size:14px;color:var(--mid);line-height:1.9;">1. Your interview location is selected at registration and cannot be changed afterward.<br>2. Check-in time and location will be announced separately on the university website — please check regularly.<br>3. Bring your admission ticket and original ID (national ID / passport / photo ID health card / driver's licence) to the interview.</p>
+        <p style="font-size:14px;color:var(--mid);line-height:1.9;">1. Your interview location is selected at registration and cannot be changed afterward.<br>2. Check-in time and location will be announced separately on the university website. Please check regularly.<br>3. Bring your admission ticket and original ID (national ID / passport / photo ID health card / driver's licence) to the interview.</p>
       </div>
       <div class="card" style="background:var(--cream);border:1px solid #D4C4A8;">
         <h3 style="font-size:16px;margin-bottom:10px;color:var(--dark);">Scoring & Admission Rules</h3>
@@ -528,7 +547,7 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;">
       <div class="card" style="background:var(--cream);border:1px solid #D4C4A8;">
         <h3 style="font-size:16px;margin-bottom:10px;color:var(--dark);">Admitted & Waitlisted Candidate Check-In</h3>
-        <p style="font-size:14px;color:var(--mid);line-height:1.9;"><strong style="color:var(--clay);font-weight:700;">1. Check-in is by mail only; the postmark date determines the deadline, and a late submission is treated as forfeiting the offer.</strong><br>2. Waitlist offers are announced in batches on the check-in system — please check regularly, as phone enquiries are not accepted.<br>3. Waitlist notices may also come by phone, email, or text, so please make sure your contact details are accurate.</p>
+        <p style="font-size:14px;color:var(--mid);line-height:1.9;"><strong style="color:var(--clay);font-weight:700;">1. Check-in is by mail only; the postmark date determines the deadline, and a late submission is treated as forfeiting the offer.</strong><br>2. Waitlist offers are announced in batches on the check-in system. Please check regularly, as phone enquiries are not accepted.<br>3. Waitlist notices may also come by phone, email, or text, so please make sure your contact details are accurate.</p>
       </div>
       <div class="card" style="background:var(--cream);border:1px solid #D4C4A8;">
         <h3 style="font-size:16px;margin-bottom:10px;color:var(--dark);">Registration & Enrolment</h3>
@@ -693,4 +712,6 @@ document.querySelectorAll('.mega-links a').forEach(a=>{a.addEventListener('click
   }
 })();
 </script>
+<style>img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;-webkit-touch-callout:none;}</style>
+<script>document.addEventListener('contextmenu',function(e){if(e.target&&e.target.tagName==='IMG'){e.preventDefault();}});document.querySelectorAll('img').forEach(function(img){img.setAttribute('draggable','false');img.addEventListener('dragstart',function(e){e.preventDefault();});});</script>
 </body></html>

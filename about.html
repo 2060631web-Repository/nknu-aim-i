@@ -87,12 +87,12 @@ section{padding:72px 5%;}
 .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
 .five-col{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
-.why-aimi-grid{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;align-items:center;}
+.why-aimi-grid{display:grid;grid-template-columns:0.85fr 48px 1.35fr;gap:0;align-items:center;}
 .why-aimi-arrow{text-align:center;font-size:28px;color:var(--clay,#C42016);}
 .mark-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px;}
 .mark-ic{width:22px;height:22px;border-radius:3px;margin:4px 0 22px;transform:rotate(45deg);}
 /* PH */
-.ph{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:3px;background-color:var(--fog);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill-opacity='.14'%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(50,20) rotate(45)' fill='%23C42016'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(20,50) rotate(45)' fill='%236B7A38'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(80,50) rotate(45)' fill='%236A4A7A'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(50,80) rotate(45)' fill='%232A5870'/%3E%3Crect x='-8' y='-8' width='16' height='16' rx='2' transform='translate(50,50) rotate(45)' fill='%23D4901C' fill-opacity='.22'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0px,rgba(255,255,255,.4) 1px,transparent 1px,transparent 15px),repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0px,rgba(255,255,255,.4) 1px,transparent 1px,transparent 15px);background-size:52% auto,auto,auto;background-position:center center,0 0,0 0;background-repeat:no-repeat,repeat,repeat;}
+.ph{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:3px;background-color:var(--fog);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill-opacity='.14'%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(50,20) rotate(45)' fill='%23C42016'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(20,50) rotate(45)' fill='%236B7A38'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(80,50) rotate(45)' fill='%236A4A7A'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(50,80) rotate(45)' fill='%232A5870'/%3E%3Crect x='-8' y='-8' width='16' height='16' rx='2' transform='translate(50,50) rotate(45)' fill='%23D4901C' fill-opacity='.22'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0px,rgba(255,255,255,.4) 1px,transparent 1px,transparent 15px),repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0px,rgba(255,255,255,.4) 1px,transparent 1px,transparent 15px);background-size:52% auto,auto,auto;background-position:center center,0 0,0 0;background-repeat:no-repeat,repeat,repeat;}.polaroid{display:block;background:var(--cream,#F5F0E2);padding:12px 12px 32px;box-shadow:0 14px 28px rgba(42,30,20,.22);border-radius:2px;transition:transform .25s ease,box-shadow .25s ease;}.polaroid:hover{transform:rotate(0deg) !important;box-shadow:0 18px 34px rgba(42,30,20,.3);}.polaroid.r1{transform:rotate(-2deg);}.polaroid.r2{transform:rotate(1.5deg);}.polaroid.r3{transform:rotate(-1.5deg);}.polaroid.r4{transform:rotate(2deg);}
 /* QUOTE */
 .quote-block{background:var(--cream);border-left:4px solid var(--clay);padding:20px 24px;margin:22px 0;border-radius:0 4px 4px 0;}
 .quote-block p{font-family:var(--serif);font-size:20px;color:var(--dark);line-height:2.0;font-weight:500;}
@@ -278,6 +278,13 @@ footer{background:linear-gradient(to right,#F5F0E2 0%,#F5F0E2 38%,#6B3A18 55%,rg
 @media(min-width:901px){
   .hamburger,.nav-scrim,.drawer-toggle,.drawer-sub{display:none!important;}
 }
+@media(min-width:901px) and (max-width:1279px){
+  /* at narrower desktop/laptop widths the logo (fixed natural ratio, scales up to 100px tall on
+     wide screens) leaves too little room for the nav links + CTA button and they wrap awkwardly;
+     shrink it in this mid-range only -- phones already get their own smaller size above, and
+     screens 1280px+ have enough room for the full-size logo. */
+  .brand img{height:46px!important;}
+}
 </style>
 <style id="aimi-image-protect">
 img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;}
@@ -344,14 +351,18 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
 <div class="wave" style="background:var(--clay);"><svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:80px;"><path d="M0,38 C200,12 440,60 680,36 C920,12 1160,54 1400,34 C1420,30 1435,36 1440,34 L1440,70 L0,70 Z" fill="var(--cream)"/></svg></div>
 <section id="belief"><div class="mx"><div class="two-col reveal">
   <div><p class="eyebrow">文化，是你的產業競爭力</p><h2 class="sh">你不需要離開自己的文化，<br>才能走進產業。</h2><p style="font-size:18px;color:var(--mid);line-height:2.0;margin-bottom:20px;">當臺灣走向超高齡社會，我們需要的不只是更多照護，也需要有人理解：人如何生活、如何老去，又如何在熟悉的文化、關係與地方中，繼續過自己想要的生活。</p><p style="font-size:18px;color:var(--mid);line-height:2.0;margin-bottom:20px;">過去，高齡服務與產業人才的培育，經常分散在照護、健康、管理與服務等不同專業領域。AIM-I 想做的，是把這些原本分開的視角重新連結起來：既理解人，也理解產業；既看見需求，也有能力把需求轉化為服務、設計與經營的可能。</p><p style="font-size:18px;color:var(--mid);line-height:2.0;margin-bottom:20px;">而原住民族文化知識，不是這套教育裡額外加入的一門課。<br>它是我們理解人的另一個起點。</p><p style="font-size:18px;color:var(--mid);line-height:2.0;margin-bottom:20px;">世代累積的生活智慧、照顧關係、土地知識、共享方式與社群經驗，都可能讓我們重新思考：什麼才是好的高齡生活？什麼樣的服務真正適合人？未來的高齡產業，又可以長成什麼樣子？</p><p style="font-size:18px;color:var(--mid);line-height:2.0;margin-bottom:20px;">文化不只是你從哪裡來。<br>它也可能決定，你能看見別人還沒看見的問題。</p><p style="font-size:18px;color:var(--mid);line-height:2.0;">這裡歡迎<strong style="color:var(--dark);">已經知道自己想做什麼的人</strong>，也歡迎<strong style="color:var(--dark);">還在尋找方向的人</strong>。你不需要帶著完整的答案來。帶著你的經驗、你的文化，還有你的好奇心，就夠了。</p>
-  <div class="quote-block" style="margin-top:28px;"><p>「我們不是把原住民族文化填入既有的高齡服務模型，而是從文化知識重新思考：問題應該從哪裡開始。因為在 AIM-I，我們希望學生學會的不只是解決問題，更重要的是知道：你也有權力定義問題。」</p><cite>—— AIM-I 核心理念</cite></div>
+  <div class="quote-block" style="margin-top:28px;"><p>「我們不是把原住民族文化填入既有的高齡服務模型，而是從文化知識重新思考：問題應該從哪裡開始。因為在 AIM-I，我們希望學生學會的不只是解決問題，更重要的是知道：你也有權力定義問題。」</p><cite>｜AIM-I 核心理念</cite></div>
   <div class="diam-row"><span class="diam" style="width:10px;height:10px;"></span><span class="diam" style="width:14px;height:14px;opacity:.85;"></span><span class="diam" style="width:10px;height:10px;opacity:.5;"></span></div></div>
-  <div><div class="ph" style="aspect-ratio:4/3;background-color:#e0ebd0;margin-bottom:10px;"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div class="ph" style="aspect-ratio:1/1;background-color:#e4eff5;"></div><div class="ph" style="aspect-ratio:1/1;background-color:#f1dfae;"></div></div></div>
+  <div><div class="polaroid r2"><div class="ph" style="aspect-ratio:4/3;background-color:#e0ebd0;"><img src="images/about-intro-main.jpg" alt="學生在圖書館研讀" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div></div>
 </div></div></section>
 <section id="mark" style="background:var(--parch);padding-top:56px;"><div class="mx">
   <p class="eyebrow">關於我們的標誌</p>
   <h2 class="sh" style="margin-bottom:14px;">四個面向，一個共同的起點。</h2>
   <p style="font-size:17px;color:var(--mid);line-height:1.9;margin-bottom:36px;max-width:700px;">AIM-I 的標誌不只是識別，也藏著我們對教育的想像。四個菱形，代表高齡、原住民族、社區與產業；不同的紋理，象徵學生將在這裡遇見的不同世界。而位在中央的小菱形，是文化。它不是第五個獨立的元素，而是連結四個面向的核心：提醒我們，無論談高齡、社區或產業，都從理解人與文化開始。</p>
+  <div style="max-width:420px;margin:0 auto 40px;">
+    <div class="polaroid r2"><div class="ph" style="aspect-ratio:4/3;"><img src="images/about-mark-banner.jpg" alt="AIM-I 旗幟，印有系所標誌與中英文名稱" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+    <p style="text-align:center;font-size:13px;color:var(--mid);margin-top:8px;">這個標誌不只存在於紙上——它也飄揚在我們招生與活動的現場。</p>
+  </div>
   <div class="mark-grid">
     <div class="card card-r"><div class="mark-ic" style="background:var(--clay);"></div><h3>高齡 Ageing</h3><p>蜿蜒向前的線條，如同一條沒有標準答案的路。老去不是一個等待被解決的問題，而是一段仍然可以選擇、參與與創造的生命旅程。</p></div>
     <div class="card card-g"><div class="mark-ic" style="background:var(--olive);"></div><h3>原住民族 Indigenous</h3><p>幾何交織的紋理，回應原住民族文化中豐富的視覺語彙。它提醒我們：文化不是學習之外的裝飾，而是我們理解世界、提出問題的重要知識來源。</p></div>
@@ -434,39 +445,39 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
       <div class="why-aimi-arrow">→</div>
 
       <!-- Right: Solution -->
-      <div style="background:var(--teal,#2A5870);border-radius:6px;padding:28px;color:#fff;">
-        <h3 style="color:#A8D8C8;font-size:15px;font-weight:700;margin-bottom:18px;font-family:'Iansui',sans-serif;">✦ AIM-I 培育目標</h3>
-        <p style="font-size:15px;font-weight:700;color:#E0F0D8;margin-bottom:12px;text-align:center;font-family:'Iansui',sans-serif;">複合型高齡產業管理人才</p>
-        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
-          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;">
-            <span style="font-size:11px;color:#C8E8FF;line-height:1.4;font-family:'Iansui',sans-serif;">高齡服務<br>設計</span>
+      <div style="background:var(--teal,#2A5870);border-radius:6px;padding:36px;color:#fff;">
+        <h3 style="color:#A8D8C8;font-size:17px;font-weight:700;margin-bottom:20px;font-family:'Iansui',sans-serif;">✦ AIM-I 培育目標</h3>
+        <p style="font-size:19px;font-weight:700;color:#E0F0D8;margin-bottom:18px;text-align:center;font-family:'Iansui',sans-serif;">複合型高齡產業管理人才</p>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:26px;">
+          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:112px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;">
+            <span style="font-size:14px;color:#C8E8FF;line-height:1.4;font-family:'Iansui',sans-serif;">高齡服務<br>設計</span>
           </div>
-          <div style="display:flex;align-items:center;font-size:18px;color:var(--amber,#D4901C);">+</div>
-          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;">
-            <span style="font-size:11px;color:#FFD8A8;line-height:1.4;font-family:'Iansui',sans-serif;">產業經營<br>管理</span>
+          <div style="display:flex;align-items:center;font-size:22px;color:var(--amber,#D4901C);">+</div>
+          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:112px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;">
+            <span style="font-size:14px;color:#FFD8A8;line-height:1.4;font-family:'Iansui',sans-serif;">產業經營<br>管理</span>
           </div>
-          <div style="display:flex;align-items:center;font-size:18px;color:var(--amber,#D4901C);">+</div>
-          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;">
-            <span style="font-size:11px;color:#F0B8D8;line-height:1.4;font-family:'Iansui',sans-serif;">文化<br>敏感度</span>
-          </div>
-        </div>
-        <div style="background:rgba(0,0,0,.2);border-radius:4px;padding:14px;margin-bottom:14px;">
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-            <div style="text-align:center;padding:10px 6px;background:rgba(255,255,255,.06);border-radius:3px;">
-              <p style="font-size:11px;color:#70A860;font-weight:700;margin-bottom:4px;font-family:'Iansui',sans-serif;">精準洞察</p>
-              <p style="font-size:10px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">理解高齡者多元需求</p>
-            </div>
-            <div style="text-align:center;padding:10px 6px;background:rgba(255,255,255,.06);border-radius:3px;">
-              <p style="font-size:11px;color:#C4A830;font-weight:700;margin-bottom:4px;font-family:'Iansui',sans-serif;">創新設計</p>
-              <p style="font-size:10px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">整合資源設計高價值服務</p>
-            </div>
-            <div style="text-align:center;padding:10px 6px;background:rgba(255,255,255,.06);border-radius:3px;">
-              <p style="font-size:11px;color:#90B0FF;font-weight:700;margin-bottom:4px;font-family:'Iansui',sans-serif;">市場競爭力</p>
-              <p style="font-size:10px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">創造永續價值生存成長</p>
-            </div>
+          <div style="display:flex;align-items:center;font-size:22px;color:var(--amber,#D4901C);">+</div>
+          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:112px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;">
+            <span style="font-size:14px;color:#F0B8D8;line-height:1.4;font-family:'Iansui',sans-serif;">文化<br>敏感度</span>
           </div>
         </div>
-        <p style="font-size:12px;color:rgba(255,255,255,.5);text-align:center;line-height:1.6;font-family:'Iansui',sans-serif;">培育具備高齡專業 × 產業經營 × 文化敏感度<br>的跨域整合人才，驅動高齡產業創新</p>
+        <div style="background:rgba(0,0,0,.2);border-radius:4px;padding:20px;margin-bottom:18px;">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div style="text-align:center;padding:14px 8px;background:rgba(255,255,255,.06);border-radius:3px;">
+              <p style="font-size:13px;color:#70A860;font-weight:700;margin-bottom:6px;font-family:'Iansui',sans-serif;">精準洞察</p>
+              <p style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">理解高齡者多元需求</p>
+            </div>
+            <div style="text-align:center;padding:14px 8px;background:rgba(255,255,255,.06);border-radius:3px;">
+              <p style="font-size:13px;color:#C4A830;font-weight:700;margin-bottom:6px;font-family:'Iansui',sans-serif;">創新設計</p>
+              <p style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">整合資源設計高價值服務</p>
+            </div>
+            <div style="text-align:center;padding:14px 8px;background:rgba(255,255,255,.06);border-radius:3px;">
+              <p style="font-size:13px;color:#90B0FF;font-weight:700;margin-bottom:6px;font-family:'Iansui',sans-serif;">市場競爭力</p>
+              <p style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">創造永續價值生存成長</p>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:rgba(255,255,255,.5);text-align:center;line-height:1.6;font-family:'Iansui',sans-serif;">培育具備高齡專業 × 產業經營 × 文化敏感度<br>的跨域整合人才，驅動高齡產業創新</p>
       </div>
     </div>
   </div>
@@ -609,4 +620,6 @@ document.querySelectorAll('.mega-links a').forEach(a=>{a.addEventListener('click
 })();
 </script>
 <script>(function(){var el=document.getElementById('nav-apply-link');if(!el)return;var s=new Date('2026-12-10T09:00:00+08:00').getTime();var REG='https://sso.nknu.edu.tw/Recruit/aboriginal.aspx';function u(){el.href=(new Date().getTime()>=s)?REG:'apply.html#countdown-section';}u();setInterval(u,30000);})();</script>
+<style>img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;-webkit-touch-callout:none;}</style>
+<script>document.addEventListener('contextmenu',function(e){if(e.target&&e.target.tagName==='IMG'){e.preventDefault();}});document.querySelectorAll('img').forEach(function(img){img.setAttribute('draggable','false');img.addEventListener('dragstart',function(e){e.preventDefault();});});</script>
 </body></html>

@@ -77,11 +77,11 @@ section{padding:72px 5%;}
 .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
 .five-col{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
-.why-aimi-grid{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;align-items:center;}
+.why-aimi-grid{display:grid;grid-template-columns:0.85fr 48px 1.35fr;gap:0;align-items:center;}
 .why-aimi-arrow{text-align:center;font-size:28px;color:var(--clay,#C42016);}
 .mark-ic{width:22px;height:22px;border-radius:3px;margin:4px 0 22px;transform:rotate(45deg);}
 /* PH */
-.ph{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:3px;background-color:var(--fog);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill-opacity='.14'%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(50,20) rotate(45)' fill='%23C42016'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(20,50) rotate(45)' fill='%236B7A38'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(80,50) rotate(45)' fill='%236A4A7A'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(50,80) rotate(45)' fill='%232A5870'/%3E%3Crect x='-8' y='-8' width='16' height='16' rx='2' transform='translate(50,50) rotate(45)' fill='%23D4901C' fill-opacity='.22'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0px,rgba(255,255,255,.4) 1px,transparent 1px,transparent 15px),repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0px,rgba(255,255,255,.4) 1px,transparent 1px,transparent 15px);background-size:52% auto,auto,auto;background-position:center center,0 0,0 0;background-repeat:no-repeat,repeat,repeat;}
+.ph{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:3px;background-color:var(--fog);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill-opacity='.14'%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(50,20) rotate(45)' fill='%23C42016'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(20,50) rotate(45)' fill='%236B7A38'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(80,50) rotate(45)' fill='%236A4A7A'/%3E%3Crect x='-18' y='-18' width='36' height='36' rx='4' transform='translate(50,80) rotate(45)' fill='%232A5870'/%3E%3Crect x='-8' y='-8' width='16' height='16' rx='2' transform='translate(50,50) rotate(45)' fill='%23D4901C' fill-opacity='.22'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0px,rgba(255,255,255,.4) 1px,transparent 1px,transparent 15px),repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0px,rgba(255,255,255,.4) 1px,transparent 1px,transparent 15px);background-size:52% auto,auto,auto;background-position:center center,0 0,0 0;background-repeat:no-repeat,repeat,repeat;}.polaroid{display:block;background:var(--cream,#F5F0E2);padding:12px 12px 32px;box-shadow:0 14px 28px rgba(42,30,20,.22);border-radius:2px;transition:transform .25s ease,box-shadow .25s ease;}.polaroid:hover{transform:rotate(0deg) !important;box-shadow:0 18px 34px rgba(42,30,20,.3);}.polaroid.r1{transform:rotate(-2deg);}.polaroid.r2{transform:rotate(1.5deg);}.polaroid.r3{transform:rotate(-1.5deg);}.polaroid.r4{transform:rotate(2deg);}
 /* QUOTE */
 .quote-block{background:var(--cream);border-left:4px solid var(--clay);padding:20px 24px;margin:22px 0;border-radius:0 4px 4px 0;}
 .quote-block p{font-family:var(--serif);font-size:20px;color:var(--dark);line-height:2.0;font-weight:500;}
@@ -268,6 +268,13 @@ footer{background:linear-gradient(to right,#F5F0E2 0%,#F5F0E2 38%,#6B3A18 55%,rg
 @media(min-width:901px){
   .hamburger,.nav-scrim,.drawer-toggle,.drawer-sub{display:none!important;}
 }
+@media(min-width:901px) and (max-width:1279px){
+  /* at narrower desktop/laptop widths the logo (fixed natural ratio, scales up to 100px tall on
+     wide screens) leaves too little room for the nav links + CTA button and they wrap awkwardly;
+     shrink it in this mid-range only -- phones already get their own smaller size above, and
+     screens 1280px+ have enough room for the full-size logo. */
+  .brand img{height:46px!important;}
+}
 </style>
 <style id="aimi-image-protect">
 img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;}
@@ -327,9 +334,9 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
 <div class="page-hero" style="padding-top:32px;"><div class="page-hero-inner reveal"><p class="page-eyebrow">About AIM-I</p><h1 class="page-title">The ageing industry doesn't just need people who can care,<br>it needs people who can<em> create, manage and lead.</em></h1><p class="page-lead">Taiwan's only ageing industry programme grounded in indigenous cultural knowledge. Come with curiosity. That's enough.</p></div><div class="wave" style="background:var(--cream);margin:0 -5%;width:calc(100% + 10%);"><svg viewBox="0 0 1440 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:160px;"><path d="M0,85 C140,36 300,125 480,78 C660,32 820,112 1000,72 C1160,36 1300,105 1440,74 L1440,160 L0,160 Z" fill="#6B7A38" opacity=".68"/><path d="M0,100 C180,58 360,130 560,92 C760,54 940,118 1140,84 C1280,58 1380,100 1440,90 L1440,160 L0,160 Z" fill="#D4901C" opacity=".52"/><path d="M0,114 C200,84 400,136 620,108 C840,80 1060,128 1280,100 C1360,88 1408,106 1440,100 L1440,160 L0,160 Z" fill="#2A5870" opacity=".65"/><path d="M0,126 C240,108 480,142 720,124 C960,106 1200,138 1440,122 L1440,160 L0,160 Z" fill="#6A4A7A" opacity=".6"/><path d="M0,138 C300,128 600,146 900,136 C1200,126 1350,142 1440,136 L1440,160 L0,160 Z" fill="var(--clay)"/></svg></div></div><div class="stats-band" id="stats"><p class="stats-eyebrow">Key Numbers</p><div class="stats"><div class="stat"><span class="stat-n">20%</span><p class="stat-l">Taiwan has entered a super-aged society</p><p class="stat-d">In 2025, the share of Taiwan's population aged 65 and over passed 20%. Ageing is no longer a demographic issue for the future. It's already reshaping how people live, what they need, and where industries are heading.</p></div><div class="stat"><span class="stat-n">580K+</span><p class="stat-l">Indigenous population, facing a different kind of ageing future</p><p class="stat-d">As ageing reaches deeper into Indigenous communities, the questions go beyond care alone: culture, daily life, health, place and industry all come into play. Helping community members live well within their own culture and land is opening up new service needs and opportunities.</p></div><div class="stat"><span class="stat-n" style="font-size:clamp(20px,2.4vw,32px);">Culture × Ageing × Industry</span><p class="stat-l">Rethinking the ageing industry, starting from cultural knowledge</p><p class="stat-d">AIM-I doesn't treat Indigenous culture as an add-on to the curriculum. It brings cultural knowledge into how we think about ageing society and industry: starting from people's everyday lives, connecting management, service, design and local development, to explore what an ageing industry could look like for Taiwan, and for Indigenous communities.</p></div><div class="stat"><span class="stat-n">From Year 1</span><p class="stat-l">Turning learning into something you can actually build</p><p class="stat-d">Starting in their first year, students step into real-world settings (observing, doing, visiting industry sites and working alongside mentors), turning what they learn in class into proposals, services and projects: outcomes they can carry with them, explain clearly, and show to others.</p></div></div></div><div class="wave" style="background:var(--clay);"><svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:70px;"><path d="M0,38 C200,12 440,60 680,36 C920,12 1160,54 1400,34 C1420,30 1435,36 1440,34 L1440,70 L0,70 Z" fill="var(--cream)"/></svg></div>
 <section id="belief"><div class="mx"><div class="two-col reveal">
   <div><p class="eyebrow">Our Belief</p><h2 class="sh">You don't need to leave your culture<br>to enter the industry.</h2><p style="font-size:18px;color:var(--mid);line-height:2.0;margin-bottom:20px;">Taiwan's ageing education has a persistent gap: care professionals understand people but not markets; management graduates understand markets but not people. AIM-I cultivates those who can stand in the middle and bridge both.</p><p style="font-size:18px;color:var(--mid);line-height:2.0;margin-bottom:20px;">The care wisdom passed down through indigenous communities is exactly the energy needed to fill this gap. No management programme asked this question. Until AIM-I.</p><p style="font-size:18px;color:var(--mid);line-height:2.0;">We welcome those who know exactly what they want, and those who are still figuring it out. You don't need to arrive with all the answers. Bring your curiosity.</p>
-  <div class="quote-block" style="margin-top:28px;"><p>"We don't fit indigenous culture into Western ageing service models. We redefine the starting point of the problem from cultural knowledge. The most important thing this programme does is help students understand: you have the power to define the problem."</p><cite>— AIM-I Core Belief</cite></div>
+  <div class="quote-block" style="margin-top:28px;"><p>"We don't fit indigenous culture into Western ageing service models. We redefine the starting point of the problem from cultural knowledge. The most important thing this programme does is help students understand: you have the power to define the problem."</p><cite>｜AIM-I Core Belief</cite></div>
   <div class="diam-row"><span class="diam" style="width:10px;height:10px;"></span><span class="diam" style="width:14px;height:14px;opacity:.85;"></span><span class="diam" style="width:10px;height:10px;opacity:.5;"></span></div></div>
-  <div><div class="ph" style="aspect-ratio:4/3;background-color:#e0ebd0;margin-bottom:10px;"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div class="ph" style="aspect-ratio:1/1;background-color:#e4eff5;"></div><div class="ph" style="aspect-ratio:1/1;background-color:#f1dfae;"></div></div></div>
+  <div><div class="polaroid r2"><div class="ph" style="aspect-ratio:4/3;background-color:#e0ebd0;"><img src="images/about-intro-main.jpg" alt="Students studying in the library" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div></div>
 </div></div></section>
 <section style="background:var(--parch,#EDE5D0);padding:72px 5%;" id="why-aimi">
   <div class="mx">
@@ -380,39 +387,39 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
       <div class="why-aimi-arrow">→</div>
 
       <!-- Right: Solution -->
-      <div style="background:var(--teal,#2A5870);border-radius:6px;padding:28px;color:#fff;">
-        <h3 style="color:#A8D8C8;font-size:15px;font-weight:700;margin-bottom:18px;font-family:'Iansui',sans-serif;">✦ AIM-I's Training Goal</h3>
-        <p style="font-size:15px;font-weight:700;color:#E0F0D8;margin-bottom:12px;text-align:center;font-family:'Iansui',sans-serif;">Composite Ageing-Industry Management Talent</p>
-        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
-          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;">
-            <span style="font-size:11px;color:#C8E8FF;line-height:1.4;font-family:'Iansui',sans-serif;">Ageing Service<br>Design</span>
+      <div style="background:var(--teal,#2A5870);border-radius:6px;padding:36px;color:#fff;">
+        <h3 style="color:#A8D8C8;font-size:17px;font-weight:700;margin-bottom:20px;font-family:'Iansui',sans-serif;">✦ AIM-I's Training Goal</h3>
+        <p style="font-size:19px;font-weight:700;color:#E0F0D8;margin-bottom:18px;text-align:center;font-family:'Iansui',sans-serif;">Composite Ageing-Industry Management Talent</p>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:26px;">
+          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:112px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;">
+            <span style="font-size:14px;color:#C8E8FF;line-height:1.4;font-family:'Iansui',sans-serif;">Ageing Service<br>Design</span>
           </div>
-          <div style="display:flex;align-items:center;font-size:18px;color:var(--amber,#D4901C);">+</div>
-          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;">
-            <span style="font-size:11px;color:#FFD8A8;line-height:1.4;font-family:'Iansui',sans-serif;">Industry<br>Management</span>
+          <div style="display:flex;align-items:center;font-size:22px;color:var(--amber,#D4901C);">+</div>
+          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:112px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;">
+            <span style="font-size:14px;color:#FFD8A8;line-height:1.4;font-family:'Iansui',sans-serif;">Industry<br>Management</span>
           </div>
-          <div style="display:flex;align-items:center;font-size:18px;color:var(--amber,#D4901C);">+</div>
-          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;">
-            <span style="font-size:11px;color:#F0B8D8;line-height:1.4;font-family:'Iansui',sans-serif;">Cultural<br>Sensitivity</span>
-          </div>
-        </div>
-        <div style="background:rgba(0,0,0,.2);border-radius:4px;padding:14px;margin-bottom:14px;">
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-            <div style="text-align:center;padding:10px 6px;background:rgba(255,255,255,.06);border-radius:3px;">
-              <p style="font-size:11px;color:#70A860;font-weight:700;margin-bottom:4px;font-family:'Iansui',sans-serif;">Precise Insight</p>
-              <p style="font-size:10px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">Understand older adults' diverse needs</p>
-            </div>
-            <div style="text-align:center;padding:10px 6px;background:rgba(255,255,255,.06);border-radius:3px;">
-              <p style="font-size:11px;color:#C4A830;font-weight:700;margin-bottom:4px;font-family:'Iansui',sans-serif;">Innovative Design</p>
-              <p style="font-size:10px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">Integrate resources into high-value services</p>
-            </div>
-            <div style="text-align:center;padding:10px 6px;background:rgba(255,255,255,.06);border-radius:3px;">
-              <p style="font-size:11px;color:#90B0FF;font-weight:700;margin-bottom:4px;font-family:'Iansui',sans-serif;">Market Competitiveness</p>
-              <p style="font-size:10px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">Create sustainable value, survival and growth</p>
-            </div>
+          <div style="display:flex;align-items:center;font-size:22px;color:var(--amber,#D4901C);">+</div>
+          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;width:112px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;">
+            <span style="font-size:14px;color:#F0B8D8;line-height:1.4;font-family:'Iansui',sans-serif;">Cultural<br>Sensitivity</span>
           </div>
         </div>
-        <p style="font-size:12px;color:rgba(255,255,255,.5);text-align:center;line-height:1.6;font-family:'Iansui',sans-serif;">Cultivating cross-domain talent with ageing expertise × industry management × cultural sensitivity,<br>driving innovation in the ageing industry</p>
+        <div style="background:rgba(0,0,0,.2);border-radius:4px;padding:20px;margin-bottom:18px;">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div style="text-align:center;padding:14px 8px;background:rgba(255,255,255,.06);border-radius:3px;">
+              <p style="font-size:13px;color:#70A860;font-weight:700;margin-bottom:6px;font-family:'Iansui',sans-serif;">Precise Insight</p>
+              <p style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">Understand older adults' diverse needs</p>
+            </div>
+            <div style="text-align:center;padding:14px 8px;background:rgba(255,255,255,.06);border-radius:3px;">
+              <p style="font-size:13px;color:#C4A830;font-weight:700;margin-bottom:6px;font-family:'Iansui',sans-serif;">Innovative Design</p>
+              <p style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">Integrate resources into high-value services</p>
+            </div>
+            <div style="text-align:center;padding:14px 8px;background:rgba(255,255,255,.06);border-radius:3px;">
+              <p style="font-size:13px;color:#90B0FF;font-weight:700;margin-bottom:6px;font-family:'Iansui',sans-serif;">Market Competitiveness</p>
+              <p style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.4;font-family:'Iansui',sans-serif;">Create sustainable value, survival and growth</p>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:rgba(255,255,255,.5);text-align:center;line-height:1.6;font-family:'Iansui',sans-serif;">Cultivating cross-domain talent with ageing expertise × industry management × cultural sensitivity,<br>driving innovation in the ageing industry</p>
       </div>
     </div>
   </div>
@@ -421,6 +428,10 @@ document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName=
   <p class="eyebrow">About Our Mark</p>
   <h2 class="sh" style="margin-bottom:14px;">Four beliefs, held in one mark.</h2>
   <p style="font-size:17px;color:var(--mid);line-height:1.9;margin-bottom:36px;max-width:700px;">The AIM-I mark isn't just design. Four diamonds, four patterns: each one names an ability our graduates carry with them. The small diamond at the centre is the culture that holds them together.</p>
+  <div style="max-width:420px;margin:0 auto 40px;">
+    <div class="polaroid r2"><div class="ph" style="aspect-ratio:4/3;"><img src="images/about-mark-banner.jpg" alt="AIM-I banner flags, printed with the programme mark and bilingual name" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+    <p style="text-align:center;font-size:13px;color:var(--mid);margin-top:8px;">This mark lives beyond the page -- it flies at our recruitment events and gatherings too.</p>
+  </div>
   <div class="five-col">
     <div class="card card-r"><div class="mark-ic" style="background:var(--clay);"></div><h3>Ageing 高齡</h3><p>A winding, mountain-path pattern: a reminder that growing old is a journey, not a problem to be solved.</p></div>
     <div class="card card-g"><div class="mark-ic" style="background:var(--olive);"></div><h3>Indigenous 原住民族</h3><p>A geometric pattern drawn from tribal weaving: the deepest cultural root this programme stands on.</p></div>
@@ -579,4 +590,6 @@ document.querySelectorAll('.mega-links a').forEach(a=>{a.addEventListener('click
 })();
 </script>
 <script>(function(){var el=document.getElementById('nav-apply-link');if(!el)return;var s=new Date('2026-12-10T09:00:00+08:00').getTime();var REG='https://sso.nknu.edu.tw/Recruit/aboriginal.aspx';function u(){el.href=(new Date().getTime()>=s)?REG:'en-apply.html#countdown-section';}u();setInterval(u,30000);})();</script>
+<style>img{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;-webkit-touch-callout:none;}</style>
+<script>document.addEventListener('contextmenu',function(e){if(e.target&&e.target.tagName==='IMG'){e.preventDefault();}});document.querySelectorAll('img').forEach(function(img){img.setAttribute('draggable','false');img.addEventListener('dragstart',function(e){e.preventDefault();});});</script>
 </body></html>
